@@ -1176,7 +1176,7 @@ function collListHtml(){const{list}=collFilter();
  const sel=S[collK()]||[];
  return `<div class="sg">${list.map(x=>{const on=sel.includes(x.id),t=thumbOf(collChars(x.id));return `<button class="sc dc${on?' sel':''}" style="--c:${x.color}" onclick="collTog('${x.id}')">${t?`<img class="sth" src="${t}" alt="" loading="lazy">`:`<div class="sth ph">${esc((x.bn||'?').trim().charAt(0))}</div>`}<div class="n">${on?'✓ ':''}${esc(x.bn)}</div><div class="k">ক্যারেক্টার: ${bnD(x.chars.length)}</div></button>`}).join('')}</div>`}
 function collBar(){const n=(S[collK()]||[]).length,{list}=collFilter(),all=list.length&&list.every(x=>(S[collK()]||[]).includes(x.id));
- return `<button class="ghost" ${list.length?'':'disabled'} onclick="collAll()">${all?'✕ সব বাদ দিন':'✓ দেখানো সবগুলো বেছে নিন'}</button><button class="big" ${n?'':'disabled'} onclick="collNext()">${n?'পরবর্তী · '+bnD(n)+'টি '+collW():'কমপক্ষে একটি '+collW()+' বেছে নিন'}</button>`}
+ return `<button class="ghost" ${list.length?'':'disabled'} onclick="collAll()">${all?'✕ সব বাদ দিন':'✓ দেখানো সবগুলো বেছে নিন'}</button>${collIsM()||collIsA()?'':`<button class="ghost" ${n?'':'disabled'} onclick="twopStart()">👥 ২ প্লেয়ার মোড</button>`}<button class="big" ${n?'':'disabled'} onclick="collNext()">${n?'পরবর্তী · '+bnD(n)+'টি '+collW():'কমপক্ষে একটি '+collW()+' বেছে নিন'}</button>`}
 function collRefresh(){document.body.classList.add('norepl');const e=$('collList');if(e)e.innerHTML=collListHtml();const b=$('collBar');if(b)b.innerHTML=collBar();const n=$('collN');if(n)n.textContent=bnD(collFilter().list.length)+'টি '+collW()}
 function collQ(v){COLL.q=v;collRefresh()}
 function collCat(c){COLL.cat=c;snd(600);render()}
@@ -1362,10 +1362,53 @@ function render(){
  if(S.screen==='bdpick'){h=bdPickView()}else if(S.screen==='movies'){h=movieView()}else if(S.screen==='moviepick'){const u=MOVIE_U[S.movieU]?S.movieU:'marvel';if(COLL.mode!==u){COLL.mode=u;COLL.q='';COLL.cat='সব'}h=collView()}else if(S.screen==='cartoons'||S.screen==='animes'){const m=S.screen==='animes'?'anime':'cartoon';if(COLL.mode!==m){COLL.mode=m;COLL.q='';COLL.cat='সব'}h=collView()}
  if(S.screen.startsWith('ishara'))h=isharaView();
   if(S.screen.startsWith('shadow'))h=shadowView();
+ if(S.screen==='twop')h=twopView();
  if(S.open>=0){const p=S.players[S.open];
   h+=`<div class="note" style="--pc:${p.color}" onclick="closeNote()"><h2>PLAYER ${S.open+1}</h2><div class="paper"><b>SECRET NOTE</b>${cc(p.char)}</div><p>Memorize it, then tap anywhere to close.<br>It can't be opened again!</p></div>`}
  document.body.classList.toggle('norepl',window._ls===S.screen);window._ls=S.screen;A.innerHTML=CREATOR()+h;if(S.screen==='tfwheel')tfShow();gtcAfter();ludoAfter();shAfter();
 }
+/* ===== 2 PLAYER MODE (All the Cartoon): each sees own character, guesses the other's ===== */
+const TP={stage:'deal',who:0,show:false,pool:[],a:null,b:null,clue:[false,false],q:0,gr:-1,pick:null,win:-1,right:false,sel:[]};
+const TP_Q=['আমার ক্যারেক্টার কি ছেলে নাকি মেয়ে?','আমার ক্যারেক্টার কি মানুষ?','আমার ক্যারেক্টার কি কোনো প্রাণী বা পোকা?','আমার ক্যারেক্টারের কি চশমা আছে?','আমার ক্যারেক্টার কি ভালো নাকি খারাপ?','আমার ক্যারেক্টার কি এই কার্টুনের মেইন হিরো?','আমার ক্যারেক্টার কি ছোট (বাচ্চা)?','আমার ক্যারেক্টার কি উড়তে পারে?','আমার ক্যারেক্টারের কি লেজ বা ডানা আছে?','আমার ক্যারেক্টারের পোশাকের প্রধান রং কী?','আমার ক্যারেক্টারের মাথায় কি চুল আছে?','আমার ক্যারেক্টার কি রোবট বা যন্ত্র?','আমার ক্যারেক্টারের নামের প্রথম অক্ষর কী?','আমার ক্যারেক্টার কি কিছু খেতে খুব ভালোবাসে?','আমার ক্যারেক্টার কি বেশি মজার নাকি গম্ভীর?'];
+function twopStart(){const sel=(S.collSel||[]).filter(i=>collChars(i).length>1).map(i=>SERIES[i]?i:'n:'+i);if(!sel.length)return;TP.sel=sel;snd(700);twopDeal()}
+function twopDeal(){let pool=chPool('cartoon',TP.sel);if(pool.length<8){const t=S.tier;S.tier=3;pool=chPool('cartoon',TP.sel);S.tier=t}
+ if(pool.length<2)return;const q=shuf(pool),a=q[0],b=q.find(x=>x.key!==a.key&&x.name!==a.name)||q[1];
+ const v=c=>c.images?{...c,image:pickVar(c.key,c.images)}:c;
+ TP.pool=pool;TP.a=v(a);TP.b=v(b);TP.who=0;TP.show=false;TP.clue=[false,false];TP.q=Math.random()*TP_Q.length|0;TP.gr=-1;TP.pick=null;TP.win=-1;TP.stage='deal';go('twop')}
+const tpMine=i=>i===0?TP.a:TP.b,tpOpp=i=>i===0?TP.b:TP.a;
+function tpShow(){snd(900);TP.show=true;render()}
+function tpDone(){snd(500);TP.show=false;if(TP.who===0){TP.who=1}else{TP.stage='play';snd(800,.2)}render()}
+function tpQ(){snd(650);TP.q=(TP.q+1+(Math.random()*(TP_Q.length-1)|0))%TP_Q.length;render()}
+function tpClue(i){if(TP.clue[i])return;snd(800);TP.clue[i]=true;render()}
+function tpGuess(i){snd(700);TP.gr=i;TP.pick=null;TP.stage='guess';
+ const opp=tpOpp(i),rest=shuf(TP.pool.filter(c=>c.key!==opp.key&&c.key!==tpMine(i).key)).slice(0,22);TP.cand=shuf([opp,tpMine(i),...rest]);render()}
+function tpPick(k){snd(600);TP.pick=k;render()}
+function tpCancel(){snd(450);TP.stage='play';render()}
+function tpConfirm(){if(!TP.pick)return;const i=TP.gr,ok=TP.pick===tpOpp(i).key;TP.right=ok;TP.win=ok?i:1-i;TP.stage='end';snd(ok?900:200,.4,'triangle');render()}
+const tpCard=(c,lab,sm)=>`<div class="chcard" style="--c:#14b8a6;width:100%;min-width:0;max-width:${sm?'100%':'230px'};margin:0 auto;box-sizing:border-box">${lab?`<small style="display:block;margin-bottom:4px">${lab}</small>`:''}<div class="chimg" style="${sm?'height:150px;width:100%':''}"><div class="chfb"></div>${c.image?`<img src="${esc(c.image)}" alt="" onerror="this.remove()">`:''}</div><div class="chn">${esc(c.name)}</div><small>${esc(c.series)}</small></div>`;
+function twopView(){
+ if(!TP.a||!TP.b){S.screen='home';return `<div class="scr"><button class="big" onclick="home()">হোমে ফিরে যান</button></div>`}
+ const top=`<div class="top"><button class="ghost" onclick="snd(450);go('cartoons')">← কার্টুন বাছাই</button><button class="ghost" onclick="home()">হোম</button></div>`;
+ if(TP.stage==='deal'){const i=TP.who;
+  return `<div class="scr">${top}<h2>👥 ২ প্লেয়ার</h2><div class="gsym" style="font-size:26px">📱<br>প্লেয়ার ${bnD(i+1)}-এর পালা</div>
+  <p class="sub">${TP.show?'আপনার ক্যারেক্টার মনে রাখুন। প্রতিপক্ষ যেন না দেখে!':'ফোনটি প্লেয়ার '+bnD(i+1)+'-এর হাতে দিন। অন্যজন অন্য দিকে তাকান।'}</p>
+  ${TP.show?tpCard(tpMine(i),'আপনার ক্যারেক্টার'):''}<div style="flex:1"></div>
+  ${TP.show?`<button class="big" onclick="tpDone()">${i===0?'✅ মনে রেখেছি, পরের জনকে দিন':'✅ মনে রেখেছি, খেলা শুরু'}</button>`:`<button class="big" onclick="tpShow()">👆 আমার ক্যারেক্টার দেখি</button>`}</div>`}
+ if(TP.stage==='guess'){const i=TP.gr,opp=tpOpp(i);
+  return `<div class="scr" style="${i===1?'transform:rotate(180deg)':''}"><div class="top"><button class="ghost" onclick="tpCancel()">← ফিরে যান</button></div><h2>🎯 প্লেয়ার ${bnD(i+1)}-এর গেস</h2><p class="sub">প্রতিপক্ষের ক্যারেক্টার বেছে নিন। <b>ভুল হলে আপনি হেরে যাবেন!</b></p>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${TP.cand.map(c=>`<button onclick="tpPick('${c.key.replace(/'/g,"\\'")}')" style="background:var(--card);border:2px solid ${TP.pick===c.key?'#22c55e':'#ffffff22'};border-radius:12px;padding:5px;color:var(--tx)"><div style="height:78px;background:#0003;border-radius:8px;overflow:hidden">${c.image?`<img src="${esc(c.image)}" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">`:''}</div><div style="font-size:12px;font-weight:700;margin-top:3px;line-height:1.2">${esc(c.name)}</div></button>`).join('')}</div>
+  <div class="cbar"><button class="big" ${TP.pick?'':'disabled'} onclick="tpConfirm()">${TP.pick?'✅ নিশ্চিত করুন':'একটি ক্যারেক্টার বেছে নিন'}</button></div></div>`}
+ if(TP.stage==='end'){const w=TP.win;
+  return `<div class="scr">${top}<h2>🏆 প্লেয়ার ${bnD(w+1)} জিতেছেন!</h2><p class="sub">${TP.right?'প্লেয়ার '+bnD(TP.gr+1)+' সঠিক গেস করেছেন 🎉':'প্লেয়ার '+bnD(TP.gr+1)+' ভুল গেস করেছেন ❌'}</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${tpCard(TP.a,'প্লেয়ার ১',1)}${tpCard(TP.b,'প্লেয়ার ২',1)}</div><div style="flex:1"></div>
+  <button class="big" onclick="snd(700);twopDeal()">🔄 আবার খেলুন (নতুন ক্যারেক্টার)</button><button class="ghost" style="width:100%" onclick="snd(450);go('cartoons')">← কার্টুন বাছাই</button></div>`}
+ const pn=i=>{const o=tpOpp(i);return `<div class="tpp" style="background:var(--card);border-radius:18px;padding:12px;text-align:center;${i===1?'transform:rotate(180deg)':''}"><b style="font-size:18px">প্লেয়ার ${bnD(i+1)}</b>
+  ${TP.clue[i]?`<div style="margin:8px 0;font-size:14px">💡 ক্লু: প্রতিপক্ষের ক্যারেক্টার <b>${esc(o.series)}</b> কার্টুনের</div>`:''}
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="ghost" style="flex:1" ${TP.clue[i]?'disabled':''} onclick="tpClue(${i})">💡 ক্লু (১ বার)</button><button class="big" style="flex:1;font-size:18px;padding:14px" onclick="tpGuess(${i})">🎯 গেস করব</button></div></div>`};
+ return `<div class="scr">${top}<div style="display:flex;flex-direction:column;gap:12px;flex:1">${pn(1)}
+  <div style="text-align:center;padding:8px"><p class="sub" style="margin:0 0 8px">হ্যাঁ/না প্রশ্ন করে প্রতিপক্ষের ক্যারেক্টার ধরুন। আগে সঠিক গেস করলে জিতবেন, ভুল করলে হারবেন!</p>
+  <div style="font-size:19px;font-weight:800;margin:6px 0">❓ ${TP_Q[TP.q]}</div><button class="ghost" onclick="tpQ()">🎲 আরেকটা প্রশ্ন</button></div>${pn(0)}</div></div>`}
+
 render();
 
 /* ===== Developer mode (offline-first) =====
