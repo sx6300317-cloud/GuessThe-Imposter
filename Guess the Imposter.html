@@ -1176,7 +1176,7 @@ function collListHtml(){const{list}=collFilter();
  const sel=S[collK()]||[];
  return `<div class="sg">${list.map(x=>{const on=sel.includes(x.id),t=thumbOf(collChars(x.id));return `<button class="sc dc${on?' sel':''}" style="--c:${x.color}" onclick="collTog('${x.id}')">${t?`<img class="sth" src="${t}" alt="" loading="lazy">`:`<div class="sth ph">${esc((x.bn||'?').trim().charAt(0))}</div>`}<div class="n">${on?'✓ ':''}${esc(x.bn)}</div><div class="k">ক্যারেক্টার: ${bnD(x.chars.length)}</div></button>`}).join('')}</div>`}
 function collBar(){const n=(S[collK()]||[]).length,{list}=collFilter(),all=list.length&&list.every(x=>(S[collK()]||[]).includes(x.id));
- return `<button class="ghost" ${list.length?'':'disabled'} onclick="collAll()">${all?'✕ সব বাদ দিন':'✓ দেখানো সবগুলো বেছে নিন'}</button>${collIsM()||collIsA()?'':`<button class="ghost" ${n?'':'disabled'} onclick="twopStart()">👥 ২ প্লেয়ার মোড</button>`}<button class="big" ${n?'':'disabled'} onclick="collNext()">${n?'পরবর্তী · '+bnD(n)+'টি '+collW():'কমপক্ষে একটি '+collW()+' বেছে নিন'}</button>`}
+ return `<button class="ghost" ${list.length?'':'disabled'} onclick="collAll()">${all?'✕ সব বাদ দিন':'✓ দেখানো সবগুলো বেছে নিন'}</button><button class="big" ${n?'':'disabled'} onclick="collNext()">${n?'পরবর্তী · '+bnD(n)+'টি '+collW():'কমপক্ষে একটি '+collW()+' বেছে নিন'}</button>`}
 function collRefresh(){document.body.classList.add('norepl');const e=$('collList');if(e)e.innerHTML=collListHtml();const b=$('collBar');if(b)b.innerHTML=collBar();const n=$('collN');if(n)n.textContent=bnD(collFilter().list.length)+'টি '+collW()}
 function collQ(v){COLL.q=v;collRefresh()}
 function collCat(c){COLL.cat=c;snd(600);render()}
@@ -1316,7 +1316,7 @@ function render(){
  let h='';
  if(S.screen==='home'){
   h=`<div class="scr"><h1>GUESS THE <span>IMPOSTER</span></h1><p class="sub">Pass &amp; play · one phone · 3–6 players</p><p class="badge">BUILD v4 · 11 OCT 2026</p>
-  <div class="cats">${Object.entries(CATS).filter(([k])=>k!=='bd'&&k!=='bp').map(([k,v])=>`<button class="cat" style="--c:${v.color}" onclick="${k==='all'?"snd(600);go('cartoons')":k==='anime'?"snd(600);go('animes')":k==='marvel'?"snd(600);go('movies')":"setCat('"+k+"')"}"><i>${v.icon}</i>${v.name}<small>${v.desc}</small></button>`).join('')}</div>
+  <div class="cats">${Object.entries(CATS).filter(([k])=>k!=='bd'&&k!=='bp').map(([k,v])=>`<button class="cat" style="--c:${v.color}" onclick="${k==='all'?"snd(600);go('count')":k==='anime'?"snd(600);go('animes')":k==='marvel'?"snd(600);go('movies')":"setCat('"+k+"')"}"><i>${v.icon}</i>${v.name}<small>${v.desc}</small></button>`).join('')}</div>
   <div class="cats" style="margin-top:0"><button class="cat" style="--c:#6366f1" onclick="snd(600);go('todmode')"><i>🎡</i>TRUTH OR DARE<small>Spin, cartoon Dares &amp; Truths</small></button></div>
   <div class="cats" style="margin-top:0"><button class="cat" style="--c:#8b5cf6" onclick="snd(600);go('gtclevel')"><i>🧩</i>GUESS THE CHARACTER<small>Pictures, symbols &amp; a timer</small></button></div>
    <div class="cats" style="margin-top:0"><button class="cat" style="--c:#7c3aed" onclick="snd(600);go('shadowsel')"><i>🌑</i>GUESS THE CHARACTER WITH A SHADOW<small>ছায়া দেখে ক্যারেক্টার চেনো</small></button></div>
@@ -1340,7 +1340,7 @@ function render(){
  }else if(S.screen==='count'){
   h=`<div class="scr"><div class="top"><button class="ghost" onclick="back()">← BACK</button><button class="ghost" onclick="home()">BACK TO HOME</button></div>
   <h2>${se?se.bn:c.icon+' '+c.name}</h2><p class="sub">${S.series==='coll'?(S.cat==='marvel'?'🎬 '+(S[movKey()]||[]).length+' selected · '+(MOVIE_U[S.movieU]||MOVIE_U.marvel).name:S.cat==='anime'?'⚡ '+(S.animeSel||[]).length+' anime selected':'📺 '+(S.collSel||[]).length+' cartoon'+((S.collSel||[]).length===1?'':'s')+' selected'):(S.cat==='bd'||S.cat==='bp')?(S.level==='hard'?'🔥 HARD · কম পরিচিত তারকারাও আসবে':'😊 EASY · সবচেয়ে পরিচিত তারকারা'):S.level==='hard'?'🔥 HARD · two different cartoons':'😊 EASY · one cartoon'}</p>${tierBar()}<h2 style="font-size:22px">HOW MANY PLAYERS?</h2>
-  ${[3,4,5,6].map(n=>`<button class="opt" onclick="setN(${n})">${n} PLAYERS</button>`).join('')}</div>`;
+  ${[2,3,4,5,6].map(n=>n===2?`<button class="opt" style="border-color:#14b8a6" onclick="twopStart()">👥 2 PLAYERS</button>`:`<button class="opt" onclick="setN(${n})">${n} PLAYERS</button>`).join('')}</div>`;
  }else if(S.screen==='setup'){
   h=`<div class="scr"><div class="top"><button class="ghost" onclick="home()">BACK TO HOME</button><button class="ghost" onclick="go('count')">Change players</button></div>
   <h2>${S.n} PLAYERS</h2><p class="sub">Everyone has their own color. Pick your corner!</p>${tiles(false)}
@@ -1370,9 +1370,13 @@ function render(){
 /* ===== 2 PLAYER MODE (All the Cartoon): each sees own character, guesses the other's ===== */
 const TP={stage:'deal',who:0,show:false,pool:[],a:null,b:null,clue:[false,false],q:0,gr:-1,pick:null,win:-1,right:false,sel:[]};
 const TP_Q=['আমার ক্যারেক্টার কি ছেলে নাকি মেয়ে?','আমার ক্যারেক্টার কি মানুষ?','আমার ক্যারেক্টার কি কোনো প্রাণী বা পোকা?','আমার ক্যারেক্টারের কি চশমা আছে?','আমার ক্যারেক্টার কি ভালো নাকি খারাপ?','আমার ক্যারেক্টার কি এই কার্টুনের মেইন হিরো?','আমার ক্যারেক্টার কি ছোট (বাচ্চা)?','আমার ক্যারেক্টার কি উড়তে পারে?','আমার ক্যারেক্টারের কি লেজ বা ডানা আছে?','আমার ক্যারেক্টারের পোশাকের প্রধান রং কী?','আমার ক্যারেক্টারের মাথায় কি চুল আছে?','আমার ক্যারেক্টার কি রোবট বা যন্ত্র?','আমার ক্যারেক্টারের নামের প্রথম অক্ষর কী?','আমার ক্যারেক্টার কি কিছু খেতে খুব ভালোবাসে?','আমার ক্যারেক্টার কি বেশি মজার নাকি গম্ভীর?'];
-function twopStart(){const sel=(S.collSel||[]).filter(i=>collChars(i).length>1).map(i=>SERIES[i]?i:'n:'+i);if(!sel.length)return;TP.sel=sel;snd(700);twopDeal()}
-function twopDeal(){let pool=chPool('cartoon',TP.sel);if(pool.length<8){const t=S.tier;S.tier=3;pool=chPool('cartoon',TP.sel);S.tier=t}
- if(pool.length<2)return;const q=shuf(pool),a=q[0],b=q.find(x=>x.key!==a.key&&x.name!==a.name)||q[1];
+function twopPool(){const cat=S.cat;let sel,pc;
+ if(S.series==='coll'){sel=(S[movKey()]||[]).filter(i=>collChars(i).length>1).map(i=>SERIES[i]?i:'n:'+i);pc=cat==='marvel'?'marvel':cat==='anime'?'anime':'all'}
+ else{sel=CATS[cat].series.filter(i=>SERIES[i]&&SERIES[i].chars.length);pc=(cat==='bd'||cat==='bp')?'bd':cat==='anime'?'anime':cat==='marvel'?'marvel':'cartoon'}
+ const t0=S.tier;if((cat==='bd'||cat==='bp')&&S.series!=='coll')S.tier=S.level==='hard'?3:1;let pool=chPool(pc,sel);
+ if(pool.length<8){S.tier=3;pool=chPool(pc,sel)}S.tier=t0;return pool}
+function twopStart(){snd(700);twopDeal()}
+function twopDeal(){const pool=twopPool();if(pool.length<2)return;const q=shuf(pool),a=q[0],b=q.find(x=>x.key!==a.key&&x.name!==a.name)||q[1];
  const v=c=>c.images?{...c,image:pickVar(c.key,c.images)}:c;
  TP.pool=pool;TP.a=v(a);TP.b=v(b);TP.who=0;TP.show=false;TP.clue=[false,false];TP.q=Math.random()*TP_Q.length|0;TP.gr=-1;TP.pick=null;TP.win=-1;TP.stage='deal';go('twop')}
 const tpMine=i=>i===0?TP.a:TP.b,tpOpp=i=>i===0?TP.b:TP.a;
@@ -1388,7 +1392,7 @@ function tpConfirm(){if(!TP.pick)return;const i=TP.gr,ok=TP.pick===tpOpp(i).key;
 const tpCard=(c,lab,sm)=>`<div class="chcard" style="--c:#14b8a6;width:100%;min-width:0;max-width:${sm?'100%':'230px'};margin:0 auto;box-sizing:border-box">${lab?`<small style="display:block;margin-bottom:4px">${lab}</small>`:''}<div class="chimg" style="${sm?'height:150px;width:100%':''}"><div class="chfb"></div>${c.image?`<img src="${esc(c.image)}" alt="" onerror="this.remove()">`:''}</div><div class="chn">${esc(c.name)}</div><small>${esc(c.series)}</small></div>`;
 function twopView(){
  if(!TP.a||!TP.b){S.screen='home';return `<div class="scr"><button class="big" onclick="home()">হোমে ফিরে যান</button></div>`}
- const top=`<div class="top"><button class="ghost" onclick="snd(450);go('cartoons')">← কার্টুন বাছাই</button><button class="ghost" onclick="home()">হোম</button></div>`;
+ const top=`<div class="top"><button class="ghost" onclick="snd(450);go('count')">← ফিরে যান</button><button class="ghost" onclick="home()">হোম</button></div>`;
  if(TP.stage==='deal'){const i=TP.who;
   return `<div class="scr">${top}<h2>👥 ২ প্লেয়ার</h2><div class="gsym" style="font-size:26px">📱<br>প্লেয়ার ${bnD(i+1)}-এর পালা</div>
   <p class="sub">${TP.show?'আপনার ক্যারেক্টার মনে রাখুন। প্রতিপক্ষ যেন না দেখে!':'ফোনটি প্লেয়ার '+bnD(i+1)+'-এর হাতে দিন। অন্যজন অন্য দিকে তাকান।'}</p>
@@ -1401,13 +1405,12 @@ function twopView(){
  if(TP.stage==='end'){const w=TP.win;
   return `<div class="scr">${top}<h2>🏆 প্লেয়ার ${bnD(w+1)} জিতেছেন!</h2><p class="sub">${TP.right?'প্লেয়ার '+bnD(TP.gr+1)+' সঠিক গেস করেছেন 🎉':'প্লেয়ার '+bnD(TP.gr+1)+' ভুল গেস করেছেন ❌'}</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${tpCard(TP.a,'প্লেয়ার ১',1)}${tpCard(TP.b,'প্লেয়ার ২',1)}</div><div style="flex:1"></div>
-  <button class="big" onclick="snd(700);twopDeal()">🔄 আবার খেলুন (নতুন ক্যারেক্টার)</button><button class="ghost" style="width:100%" onclick="snd(450);go('cartoons')">← কার্টুন বাছাই</button></div>`}
+  <button class="big" onclick="snd(700);twopDeal()">🔄 আবার খেলুন (নতুন ক্যারেক্টার)</button><button class="ghost" style="width:100%" onclick="snd(450);go('count')">← ফিরে যান</button></div>`}
  const pn=i=>{const o=tpOpp(i);return `<div class="tpp" style="background:var(--card);border-radius:18px;padding:12px;text-align:center;${i===1?'transform:rotate(180deg)':''}"><b style="font-size:18px">প্লেয়ার ${bnD(i+1)}</b>
   ${TP.clue[i]?`<div style="margin:8px 0;font-size:14px">💡 ক্লু: প্রতিপক্ষের ক্যারেক্টার <b>${esc(o.series)}</b> কার্টুনের</div>`:''}
   <div style="display:flex;gap:8px;margin-top:8px"><button class="ghost" style="flex:1" ${TP.clue[i]?'disabled':''} onclick="tpClue(${i})">💡 ক্লু (১ বার)</button><button class="big" style="flex:1;font-size:18px;padding:14px" onclick="tpGuess(${i})">🎯 গেস করব</button></div></div>`};
  return `<div class="scr">${top}<div style="display:flex;flex-direction:column;gap:12px;flex:1">${pn(1)}
-  <div style="text-align:center;padding:8px"><p class="sub" style="margin:0 0 8px">হ্যাঁ/না প্রশ্ন করে প্রতিপক্ষের ক্যারেক্টার ধরুন। আগে সঠিক গেস করলে জিতবেন, ভুল করলে হারবেন!</p>
-  <div style="font-size:19px;font-weight:800;margin:6px 0">❓ ${TP_Q[TP.q]}</div><button class="ghost" onclick="tpQ()">🎲 আরেকটা প্রশ্ন</button></div>${pn(0)}</div></div>`}
+  <div style="text-align:center;padding:8px"><p class="sub" style="margin:0">প্রশ্ন করে প্রতিপক্ষের ক্যারেক্টার ধরুন। আগে সঠিক গেস করলে জিতবেন, ভুল করলে হারবেন!</p></div>${pn(0)}</div></div>`}
 
 render();
 
