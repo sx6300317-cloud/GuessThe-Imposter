@@ -1316,7 +1316,7 @@ function render(){
  let h='';
  if(S.screen==='home'){
   h=`<div class="scr"><h1>GUESS THE <span>IMPOSTER</span></h1><p class="sub">Pass &amp; play · one phone · 3–6 players</p><p class="badge">BUILD v4 · 11 OCT 2026</p>
-  <div class="cats">${Object.entries(CATS).filter(([k])=>k!=='bd'&&k!=='bp').map(([k,v])=>`<button class="cat" style="--c:${v.color}" onclick="${k==='all'?"snd(600);go('count')":k==='anime'?"snd(600);go('animes')":k==='marvel'?"snd(600);go('movies')":"setCat('"+k+"')"}"><i>${v.icon}</i>${v.name}<small>${v.desc}</small></button>`).join('')}</div>
+  <div class="cats">${Object.entries(CATS).filter(([k])=>k!=='bd'&&k!=='bp').map(([k,v])=>`<button class="cat" style="--c:${v.color}" onclick="${k==='all'?"snd(600);go('cartoons')":k==='anime'?"snd(600);go('animes')":k==='marvel'?"snd(600);go('movies')":"setCat('"+k+"')"}"><i>${v.icon}</i>${v.name}<small>${v.desc}</small></button>`).join('')}</div>
   <div class="cats" style="margin-top:0"><button class="cat" style="--c:#6366f1" onclick="snd(600);go('todmode')"><i>🎡</i>TRUTH OR DARE<small>Spin, cartoon Dares &amp; Truths</small></button></div>
   <div class="cats" style="margin-top:0"><button class="cat" style="--c:#8b5cf6" onclick="snd(600);go('gtclevel')"><i>🧩</i>GUESS THE CHARACTER<small>Pictures, symbols &amp; a timer</small></button></div>
    <div class="cats" style="margin-top:0"><button class="cat" style="--c:#7c3aed" onclick="snd(600);go('shadowsel')"><i>🌑</i>GUESS THE CHARACTER WITH A SHADOW<small>ছায়া দেখে ক্যারেক্টার চেনো</small></button></div>
