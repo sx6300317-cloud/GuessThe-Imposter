@@ -433,7 +433,7 @@ const CATS={
  all:{name:'ALL THE CARTOON',icon:'📺',color:'#14b8a6',desc:'Pick any cartoon series, or mix them all',pick:true,series:['doraemon','shinchan','motu','ben10','meena','bheem','honeybunny','liza','bheemrobo','rudra','shiva','nutboltu']}
 };
 const PCOL=[['RED','#ef4444'],['BLUE','#3b82f6'],['GREEN','#22c55e'],['YELLOW','#eab308'],['PURPLE','#8b5cf6'],['ORANGE','#f97316']];
-const SPLIT={3:[2,1],4:[3,1],5:[3,2],6:[4,2]};
+const SPLIT={2:[1,1],3:[2,1],4:[3,1],5:[3,2],6:[4,2]};
 /* Creator badge: put the profile picture as a data: URI here. It is fixed and has no change option. */
 const CREATOR_PIC='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAADAQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAoAAAAKAAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAADCW1kYXQSAAoKGB3n59sgIaDQgDLwBUTMeHhZ3QNwwCxUQCDPyJn6EeG/F6g0Rx2KfHgtqVK138Ax/nF1l/7yx8UuevIx03JWVsFz5+8pnpTbO/7LqnLPdQJeLkJQYv+MMDgE4rKduXkR2SpNaIXOmGD0EiGnwX1s03xTxizGtgFGUlpsUsfG2z9bQQi4CTLtuyp6w/ZEMjdOjoBc743yCs6h7wnm63U/vXtk31QFaV6615FUD9WYuw9wHsCcmHL+a3hVd+joKm5Z9UJMPinPWcDk0/LZ/+2ZBbz+6sdMV59kbj0cM4vMaGoiYcea/el+ANC1XT9hudA1In7KjR3ry8XbEuXCGU2c15OZBkSoGtFP3kUOuf2x6qJAjzoi5+w3qgFJzWZdxxiX9lsHE4XJN6cmI0FFv8QaNqvmkKeAJcXwiNlDamxLO9CBV/xlDrELYVIM4W53pow/LiZiXjbVZBElKhIXqev647bS1z1KGI2CVhX7Df9p9xxvNw9Dgnsh/08VC6euci6SV7+eE5SGXqLeWi4BYylGYxpWBkFLDhtDR/Re+jgSQAbIBsh1hD/PPNGX+J6NMSgby8UZblUorDMWmS77bfHAP5QhNdvGJp90KjvV4ZwB7JP494olZcLRGm0Pi7HI6/Uv38CskZsEJeTTTAq2chaytedx5Z3HCr2UkCARFf2uEQwPzvWHpr2iVN4w39sg8TVE1NeIN4ePYuMHXcKw5/qUO/qgU9xHkYcFvlGzt0a4/FuFpcqLxwDMvCl2eccp3QF5N+9DCU8zEqsO5FUYSvN6Wr7h0K7nmy0/zUDNcRbcsdvdUkGq1LlSoVbt+xkXWyes1FvQxV63cg+j130oFUXNY1SkfTgGjCmVnUinzxussGXnq1UrtY5eYd13o8QUHU+lS56l1aforPlNq31e6Suek104oa+wqXlaGOfzny5o9iLGJ5p0bROyCeKP5/4YhfPRQyJ6w7EM+peWovYFdNwAPjt5p1y+qjZ0JGDJe6XehyrmtMkAVCrSAgeOH8qM';
 const CREATOR=()=>`<div class="creator"><div class="av">${CREATOR_PIC?`<img src="${CREATOR_PIC}" alt="Sifat" draggable="false">`:'S'}</div><b>CREATOR BY SIFAT</b><button id="gsnd" class="gsnd" onclick="openSettings()" aria-label="Settings">⚙️</button></div>`;
@@ -1340,7 +1340,7 @@ function render(){
  }else if(S.screen==='count'){
   h=`<div class="scr"><div class="top"><button class="ghost" onclick="back()">← BACK</button><button class="ghost" onclick="home()">BACK TO HOME</button></div>
   <h2>${se?se.bn:c.icon+' '+c.name}</h2><p class="sub">${S.series==='coll'?(S.cat==='marvel'?'🎬 '+(S[movKey()]||[]).length+' selected · '+(MOVIE_U[S.movieU]||MOVIE_U.marvel).name:S.cat==='anime'?'⚡ '+(S.animeSel||[]).length+' anime selected':'📺 '+(S.collSel||[]).length+' cartoon'+((S.collSel||[]).length===1?'':'s')+' selected'):(S.cat==='bd'||S.cat==='bp')?(S.level==='hard'?'🔥 HARD · কম পরিচিত তারকারাও আসবে':'😊 EASY · সবচেয়ে পরিচিত তারকারা'):S.level==='hard'?'🔥 HARD · two different cartoons':'😊 EASY · one cartoon'}</p>${tierBar()}<h2 style="font-size:22px">HOW MANY PLAYERS?</h2>
-  ${[2,3,4,5,6].map(n=>n===2?`<button class="opt" style="border-color:#14b8a6" onclick="twopStart()">👥 2 PLAYERS</button>`:`<button class="opt" onclick="setN(${n})">${n} PLAYERS</button>`).join('')}</div>`;
+  ${[2,3,4,5,6].map(n=>`<button class="opt" onclick="setN(${n})">${n} PLAYERS</button>`).join('')}</div>`;
  }else if(S.screen==='setup'){
   h=`<div class="scr"><div class="top"><button class="ghost" onclick="home()">BACK TO HOME</button><button class="ghost" onclick="go('count')">Change players</button></div>
   <h2>${S.n} PLAYERS</h2><p class="sub">Everyone has their own color. Pick your corner!</p>${tiles(false)}
@@ -1362,56 +1362,10 @@ function render(){
  if(S.screen==='bdpick'){h=bdPickView()}else if(S.screen==='movies'){h=movieView()}else if(S.screen==='moviepick'){const u=MOVIE_U[S.movieU]?S.movieU:'marvel';if(COLL.mode!==u){COLL.mode=u;COLL.q='';COLL.cat='সব'}h=collView()}else if(S.screen==='cartoons'||S.screen==='animes'){const m=S.screen==='animes'?'anime':'cartoon';if(COLL.mode!==m){COLL.mode=m;COLL.q='';COLL.cat='সব'}h=collView()}
  if(S.screen.startsWith('ishara'))h=isharaView();
   if(S.screen.startsWith('shadow'))h=shadowView();
- if(S.screen==='twop')h=twopView();
  if(S.open>=0){const p=S.players[S.open];
   h+=`<div class="note" style="--pc:${p.color}" onclick="closeNote()"><h2>PLAYER ${S.open+1}</h2><div class="paper"><b>SECRET NOTE</b>${cc(p.char)}</div><p>Memorize it, then tap anywhere to close.<br>It can't be opened again!</p></div>`}
  document.body.classList.toggle('norepl',window._ls===S.screen);window._ls=S.screen;A.innerHTML=CREATOR()+h;if(S.screen==='tfwheel')tfShow();gtcAfter();ludoAfter();shAfter();
 }
-/* ===== 2 PLAYER MODE (All the Cartoon): each sees own character, guesses the other's ===== */
-const TP={stage:'deal',who:0,show:false,pool:[],a:null,b:null,clue:[false,false],q:0,gr:-1,pick:null,win:-1,right:false,sel:[]};
-const TP_Q=['আমার ক্যারেক্টার কি ছেলে নাকি মেয়ে?','আমার ক্যারেক্টার কি মানুষ?','আমার ক্যারেক্টার কি কোনো প্রাণী বা পোকা?','আমার ক্যারেক্টারের কি চশমা আছে?','আমার ক্যারেক্টার কি ভালো নাকি খারাপ?','আমার ক্যারেক্টার কি এই কার্টুনের মেইন হিরো?','আমার ক্যারেক্টার কি ছোট (বাচ্চা)?','আমার ক্যারেক্টার কি উড়তে পারে?','আমার ক্যারেক্টারের কি লেজ বা ডানা আছে?','আমার ক্যারেক্টারের পোশাকের প্রধান রং কী?','আমার ক্যারেক্টারের মাথায় কি চুল আছে?','আমার ক্যারেক্টার কি রোবট বা যন্ত্র?','আমার ক্যারেক্টারের নামের প্রথম অক্ষর কী?','আমার ক্যারেক্টার কি কিছু খেতে খুব ভালোবাসে?','আমার ক্যারেক্টার কি বেশি মজার নাকি গম্ভীর?'];
-function twopPool(){const cat=S.cat;let sel,pc;
- if(S.series==='coll'){sel=(S[movKey()]||[]).filter(i=>collChars(i).length>1).map(i=>SERIES[i]?i:'n:'+i);pc=cat==='marvel'?'marvel':cat==='anime'?'anime':'all'}
- else{sel=CATS[cat].series.filter(i=>SERIES[i]&&SERIES[i].chars.length);pc=(cat==='bd'||cat==='bp')?'bd':cat==='anime'?'anime':cat==='marvel'?'marvel':'cartoon'}
- const t0=S.tier;if((cat==='bd'||cat==='bp')&&S.series!=='coll')S.tier=S.level==='hard'?3:1;let pool=chPool(pc,sel);
- if(pool.length<8){S.tier=3;pool=chPool(pc,sel)}S.tier=t0;return pool}
-function twopStart(){snd(700);twopDeal()}
-function twopDeal(){const pool=twopPool();if(pool.length<2)return;const q=shuf(pool),a=q[0],b=q.find(x=>x.key!==a.key&&x.name!==a.name)||q[1];
- const v=c=>c.images?{...c,image:pickVar(c.key,c.images)}:c;
- TP.pool=pool;TP.a=v(a);TP.b=v(b);TP.who=0;TP.show=false;TP.clue=[false,false];TP.q=Math.random()*TP_Q.length|0;TP.gr=-1;TP.pick=null;TP.win=-1;TP.stage='deal';go('twop')}
-const tpMine=i=>i===0?TP.a:TP.b,tpOpp=i=>i===0?TP.b:TP.a;
-function tpShow(){snd(900);TP.show=true;render()}
-function tpDone(){snd(500);TP.show=false;if(TP.who===0){TP.who=1}else{TP.stage='play';snd(800,.2)}render()}
-function tpQ(){snd(650);TP.q=(TP.q+1+(Math.random()*(TP_Q.length-1)|0))%TP_Q.length;render()}
-function tpClue(i){if(TP.clue[i])return;snd(800);TP.clue[i]=true;render()}
-function tpGuess(i){snd(700);TP.gr=i;TP.pick=null;TP.stage='guess';
- const opp=tpOpp(i),rest=shuf(TP.pool.filter(c=>c.key!==opp.key&&c.key!==tpMine(i).key)).slice(0,22);TP.cand=shuf([opp,tpMine(i),...rest]);render()}
-function tpPick(k){snd(600);TP.pick=k;render()}
-function tpCancel(){snd(450);TP.stage='play';render()}
-function tpConfirm(){if(!TP.pick)return;const i=TP.gr,ok=TP.pick===tpOpp(i).key;TP.right=ok;TP.win=ok?i:1-i;TP.stage='end';snd(ok?900:200,.4,'triangle');render()}
-const tpCard=(c,lab,sm)=>`<div class="chcard" style="--c:#14b8a6;width:100%;min-width:0;max-width:${sm?'100%':'230px'};margin:0 auto;box-sizing:border-box">${lab?`<small style="display:block;margin-bottom:4px">${lab}</small>`:''}<div class="chimg" style="${sm?'height:150px;width:100%':''}"><div class="chfb"></div>${c.image?`<img src="${esc(c.image)}" alt="" onerror="this.remove()">`:''}</div><div class="chn">${esc(c.name)}</div><small>${esc(c.series)}</small></div>`;
-function twopView(){
- if(!TP.a||!TP.b){S.screen='home';return `<div class="scr"><button class="big" onclick="home()">হোমে ফিরে যান</button></div>`}
- const top=`<div class="top"><button class="ghost" onclick="snd(450);go('count')">← ফিরে যান</button><button class="ghost" onclick="home()">হোম</button></div>`;
- if(TP.stage==='deal'){const i=TP.who;
-  return `<div class="scr">${top}<h2>👥 ২ প্লেয়ার</h2><div class="gsym" style="font-size:26px">📱<br>প্লেয়ার ${bnD(i+1)}-এর পালা</div>
-  <p class="sub">${TP.show?'আপনার ক্যারেক্টার মনে রাখুন। প্রতিপক্ষ যেন না দেখে!':'ফোনটি প্লেয়ার '+bnD(i+1)+'-এর হাতে দিন। অন্যজন অন্য দিকে তাকান।'}</p>
-  ${TP.show?tpCard(tpMine(i),'আপনার ক্যারেক্টার'):''}<div style="flex:1"></div>
-  ${TP.show?`<button class="big" onclick="tpDone()">${i===0?'✅ মনে রেখেছি, পরের জনকে দিন':'✅ মনে রেখেছি, খেলা শুরু'}</button>`:`<button class="big" onclick="tpShow()">👆 আমার ক্যারেক্টার দেখি</button>`}</div>`}
- if(TP.stage==='guess'){const i=TP.gr,opp=tpOpp(i);
-  return `<div class="scr" style="${i===1?'transform:rotate(180deg)':''}"><div class="top"><button class="ghost" onclick="tpCancel()">← ফিরে যান</button></div><h2>🎯 প্লেয়ার ${bnD(i+1)}-এর গেস</h2><p class="sub">প্রতিপক্ষের ক্যারেক্টার বেছে নিন। <b>ভুল হলে আপনি হেরে যাবেন!</b></p>
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${TP.cand.map(c=>`<button onclick="tpPick('${c.key.replace(/'/g,"\\'")}')" style="background:var(--card);border:2px solid ${TP.pick===c.key?'#22c55e':'#ffffff22'};border-radius:12px;padding:5px;color:var(--tx)"><div style="height:78px;background:#0003;border-radius:8px;overflow:hidden">${c.image?`<img src="${esc(c.image)}" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">`:''}</div><div style="font-size:12px;font-weight:700;margin-top:3px;line-height:1.2">${esc(c.name)}</div></button>`).join('')}</div>
-  <div class="cbar"><button class="big" ${TP.pick?'':'disabled'} onclick="tpConfirm()">${TP.pick?'✅ নিশ্চিত করুন':'একটি ক্যারেক্টার বেছে নিন'}</button></div></div>`}
- if(TP.stage==='end'){const w=TP.win;
-  return `<div class="scr">${top}<h2>🏆 প্লেয়ার ${bnD(w+1)} জিতেছেন!</h2><p class="sub">${TP.right?'প্লেয়ার '+bnD(TP.gr+1)+' সঠিক গেস করেছেন 🎉':'প্লেয়ার '+bnD(TP.gr+1)+' ভুল গেস করেছেন ❌'}</p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${tpCard(TP.a,'প্লেয়ার ১',1)}${tpCard(TP.b,'প্লেয়ার ২',1)}</div><div style="flex:1"></div>
-  <button class="big" onclick="snd(700);twopDeal()">🔄 আবার খেলুন (নতুন ক্যারেক্টার)</button><button class="ghost" style="width:100%" onclick="snd(450);go('count')">← ফিরে যান</button></div>`}
- const pn=i=>{const o=tpOpp(i);return `<div class="tpp" style="background:var(--card);border-radius:18px;padding:12px;text-align:center;${i===1?'transform:rotate(180deg)':''}"><b style="font-size:18px">প্লেয়ার ${bnD(i+1)}</b>
-  ${TP.clue[i]?`<div style="margin:8px 0;font-size:14px">💡 ক্লু: প্রতিপক্ষের ক্যারেক্টার <b>${esc(o.series)}</b> কার্টুনের</div>`:''}
-  <div style="display:flex;gap:8px;margin-top:8px"><button class="ghost" style="flex:1" ${TP.clue[i]?'disabled':''} onclick="tpClue(${i})">💡 ক্লু (১ বার)</button><button class="big" style="flex:1;font-size:18px;padding:14px" onclick="tpGuess(${i})">🎯 গেস করব</button></div></div>`};
- return `<div class="scr">${top}<div style="display:flex;flex-direction:column;gap:12px;flex:1">${pn(1)}
-  <div style="text-align:center;padding:8px"><p class="sub" style="margin:0">প্রশ্ন করে প্রতিপক্ষের ক্যারেক্টার ধরুন। আগে সঠিক গেস করলে জিতবেন, ভুল করলে হারবেন!</p></div>${pn(0)}</div></div>`}
-
 render();
 
 /* ===== Developer mode (offline-first) =====
